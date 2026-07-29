@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[이름] - Portfolio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">[이름]</div>
+    <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <nav class="site-nav" id="siteNav">
+      <a href="#about">소개</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#games">Games</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="section">
+      <h1>[이름]</h1>
+      <p>[한 줄 소개 placeholder]</p>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>프로젝트</h2>
+      <ul class="project-list">
+        <li>[프로젝트 1 placeholder]</li>
+        <li>[프로젝트 2 placeholder]</li>
+      </ul>
+    </section>
+
+    <section id="games" class="section">
+      <h2>Games</h2>
+      <div class="game-hud">
+        <span>Score: <strong id="gameScore">0</strong></span>
+        <span>High Score: <strong id="gameHighScore">0</strong></span>
+        <span id="gameStatus" role="status"></span>
+      </div>
+      <canvas id="gameCanvas" width="400" height="400" aria-label="Snake game canvas"></canvas>
+      <div class="game-controls">
+        <div class="dpad">
+          <button type="button" data-dir="0,-1" aria-label="위로">▲</button>
+          <div>
+            <button type="button" data-dir="-1,0" aria-label="왼쪽으로">◀</button>
+            <button type="button" data-dir="1,0" aria-label="오른쪽으로">▶</button>
+          </div>
+          <button type="button" data-dir="0,1" aria-label="아래로">▼</button>
+        </div>
+        <div class="game-actions">
+          <button type="button" id="gamePause">일시정지</button>
+          <button type="button" id="gameRestart">재시작</button>
+        </div>
+      </div>
+      <p class="game-help">조작: 방향키 / WASD / 위 버튼. Space = 일시정지.</p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>연락처</h2>
+      <p>[이메일 / 소셜 링크 placeholder]</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 [이름]</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
