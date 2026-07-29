@@ -108,6 +108,21 @@
         </div>
       </div>
       <p class="game-help">조작: 방향키 / WASD / 위 버튼. Space = 일시정지. 빨간 적을 피하세요.</p>
+
+      <div class="typing-game">
+        <h3>Typing Speed Test</h3>
+        <div class="typing-hud">
+          <span>시간: <strong id="typingTime">30</strong>s</span>
+          <span>WPM: <strong id="typingWpm">0</strong></span>
+          <span>정확도: <strong id="typingAccuracy">0</strong>%</span>
+        </div>
+        <p id="typingSnippet" class="typing-snippet" aria-live="off"></p>
+        <input type="text" id="typingInput" class="typing-input" autocomplete="off" spellcheck="false" placeholder="시작 버튼을 누르고 여기에 타이핑하세요" disabled>
+        <div class="game-actions">
+          <button type="button" id="typingStart">시작</button>
+        </div>
+        <p id="typingStatus" class="game-help" role="status"></p>
+      </div>
     </section>
 
     <section id="contact" class="section">
@@ -122,5 +137,6 @@
 
   <script src="script.js"></script>
   <script src="game.js"></script>
+  <script src="typing-game.js"></script>
 </body>
 </html>
