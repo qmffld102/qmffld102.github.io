@@ -7,7 +7,7 @@
   const CELLS = canvas.width / GRID;
   const HIGH_SCORE_KEY = "snake_high_score";
 
-  let snake, direction, nextDirection, food, score, highScore, running, paused, loopId;
+  let snake, direction, nextDirection, food, enemy, score, highScore, running, paused, loopId;
 
   const scoreEl = document.getElementById("gameScore");
   const highScoreEl = document.getElementById("gameHighScore");
@@ -21,6 +21,7 @@
     paused = false;
     running = true;
     placeFood();
+    placeEnemy();
     updateHud();
     setStatus("");
   }
@@ -32,6 +33,37 @@
         y: Math.floor(Math.random() * CELLS),
       };
     } while (snake.some((s) => s.x === food.x && s.y === food.y));
+  }
+
+  function placeEnemy() {
+    let pos;
+    do {
+      pos = {
+        x: Math.floor(Math.random() * CELLS),
+        y: Math.floor(Math.random() * CELLS),
+      };
+    } while (
+      snake.some((s) => s.x === pos.x && s.y === pos.y) ||
+      (food && pos.x === food.x && pos.y === food.y)
+    );
+    enemy = pos;
+  }
+
+  function moveEnemy() {
+    const options = [
+      { x: 1, y: 0 },
+      { x: -1, y: 0 },
+      { x: 0, y: 1 },
+      { x: 0, y: -1 },
+    ].filter((d) => {
+      const nx = enemy.x + d.x;
+      const ny = enemy.y + d.y;
+      return nx >= 0 && ny >= 0 && nx < CELLS && ny < CELLS;
+    });
+    if (options.length === 0) return;
+    const choice = options[Math.floor(Math.random() * options.length)];
+    enemy.x += choice.x;
+    enemy.y += choice.y;
   }
 
   function updateHud() {
@@ -65,12 +97,13 @@
 
     const hitWall = head.x < 0 || head.y < 0 || head.x >= CELLS || head.y >= CELLS;
     const hitSelf = snake.some((s) => s.x === head.x && s.y === head.y);
+    const hitEnemy = enemy && head.x === enemy.x && head.y === enemy.y;
 
-    if (hitWall || hitSelf) {
+    if (hitWall || hitSelf || hitEnemy) {
       running = false;
       saveHighScoreIfNeeded();
       updateHud();
-      setStatus("게임 오버 — 재시작 버튼을 눌러주세요");
+      setStatus(hitEnemy ? "적과 충돌 — 게임 오버" : "게임 오버 — 재시작 버튼을 눌러주세요");
       return;
     }
 
@@ -82,6 +115,15 @@
       placeFood();
     } else {
       snake.pop();
+    }
+
+    moveEnemy();
+    if (enemy && snake.some((s) => s.x === enemy.x && s.y === enemy.y)) {
+      running = false;
+      saveHighScoreIfNeeded();
+      updateHud();
+      setStatus("적과 충돌 — 게임 오버");
+      return;
     }
 
     draw();
@@ -96,8 +138,13 @@
       ctx.fillRect(seg.x * GRID, seg.y * GRID, GRID - 1, GRID - 1);
     });
 
-    ctx.fillStyle = "#ff5a5f";
+    ctx.fillStyle = "#ffd60a";
     ctx.fillRect(food.x * GRID, food.y * GRID, GRID - 1, GRID - 1);
+
+    if (enemy) {
+      ctx.fillStyle = "#ff3b30";
+      ctx.fillRect(enemy.x * GRID, enemy.y * GRID, GRID - 1, GRID - 1);
+    }
   }
 
   function setDirection(x, y) {
